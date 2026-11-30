@@ -85,5 +85,168 @@ function generate(){
  result.innerText="Your YouTube link is ready! The AI processing engine is not connected yet. This is the first app interface.";
 }
 </script>
+
+<style>
+.app-box {
+  background: #151d30;
+  border: 1px solid #263b5c;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.app-box input, .app-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.app-box input {
+  background: #090d18;
+  color: white;
+  border: 1px solid #52627d;
+}
+.app-box button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+#status {
+  color: #9caec5;
+  margin-top: 15px;
+}
+</style>
+
+<div class="app-box">
+  <h2>🎬 My AI Clips</h2>
+  <p>Turn long videos into short clips</p>
+
+  <input
+    type="url"
+    id="videoLink"
+    placeholder="Paste YouTube video link"
+  >
+
+  <p>Or select a video from your phone:</p>
+
+  <input
+    type="file"
+    id="videoFile"
+    accept="video/*"
+  >
+
+  <button onclick="makeClips()">
+    ✨ Generate Clips
+  </button>
+
+  <p id="status">
+    Your video is waiting...
+  </p>
+</div>
+
+<script>
+function makeClips() {
+  const link = document.getElementById("videoLink").value.trim();
+  const file = document.getElementById("videoFile").files[0];
+  const status = document.getElementById("status");
+
+  if (!link && !file) {
+    status.innerText = "Please select a video or paste a link.";
+    return;
+  }
+
+  if (link && !/^https?:\/\//i.test(link)) {
+    status.innerText = "Please enter a valid video URL.";
+    return;
+  }
+
+  status.innerText =
+    "Video received! AI clipping engine will be connected next.";
+}
+</script>
+ 
+<style>
+.app-box {
+  background: #151d30;
+  border: 1px solid #263b5c;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+}
+.app-box input, .app-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.app-box input {
+  background: #090d18;
+  color: white;
+  border: 1px solid #52627d;
+}
+.app-box button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  font-weight: bold;
+}
+#status {
+  color: #9caec5;
+  margin-top: 15px;
+}
+</style>
+
+<div class="app-box">
+  <h2>🎬 My AI Clips</h2>
+  <p>Turn long videos into short clips</p>
+
+  <input
+    type="url"
+    id="videoLink"
+    placeholder="Paste YouTube video link"
+  >
+
+  <p>Or select a video from your phone:</p>
+
+  <input
+    type="file"
+    id="videoFile"
+    accept="video/*"
+  >
+
+  <button onclick="makeClips()">
+    ✨ Generate Clips
+  </button>
+
+  <p id="status">
+    Your video is waiting...
+  </p>
+</div>
+
+<script>
+function makeClips() {
+  const link = document.getElementById("videoLink").value.trim();
+  const file = document.getElementById("videoFile").files[0];
+  const status = document.getElementById("status");
+
+  if (!link && !file) {
+    status.innerText = "Please select a video or paste a link.";
+    return;
+  }
+
+  if (link && !/^https?:\/\//i.test(link)) {
+    status.innerText = "Please enter a valid video URL.";
+    return;
+  }
+
+  status.innerText =
+    "Video received! AI clipping engine will be connected next.";
+}
+</script>
+</body>
+</html>
+
 </body>
 </html>
