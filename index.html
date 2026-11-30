@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Clips</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{font-size:25px;font-weight:bold;color:#55b9ff}
+.tag{color:#9caec5;margin-top:8px}
+main{max-width:520px;margin:45px auto}
+.card{
+ background:#151d30;border:1px solid #263b5c;
+ padding:22px;border-radius:18px;
+}
+h1{font-size:30px}
+p{color:#aab9d0;line-height:1.5}
+input,select{
+ width:100%;padding:15px;margin:10px 0;
+ border:1px solid #405574;border-radius:10px;
+ background:#0c1424;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:linear-gradient(90deg,#168cff,#7656ff);
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:14px;
+}
+button:active{opacity:.8}
+.result{
+ margin-top:20px;padding:14px;background:#0c1424;
+ border-radius:10px;color:#b7d9ff;display:none;
+}
+footer{text-align:center;color:#74839b;margin-top:30px}
+</style>
+</head>
+<body>
+<header>✦ My AI Clips</header>
+<div class="tag">AI Video Clipping Studio</div>
+
+<main>
+<div class="card">
+<h1>Create Viral Clips 🎬</h1>
+<p>Turn your long videos into short videos for Reels and Shorts.</p>
+
+<label>YouTube Video Link</label>
+<input id="video" type="url" placeholder="Paste YouTube URL here">
+
+<label>Video Format</label>
+<select id="format">
+<option>9:16 - YouTube Shorts / Reels</option>
+<option>16:9 - Landscape</option>
+<option>1:1 - Square</option>
+</select>
+
+<label>Caption Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+</select>
+
+<button onclick="generate()">✦ Generate Clips</button>
+
+<div class="result" id="result"></div>
+</div>
+<footer>My AI Clips © 2026</footer>
+</main>
+
+<script>
+function generate(){
+ const url=document.getElementById("video").value.trim();
+ const result=document.getElementById("result");
+ result.style.display="block";
+
+ if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){
+ result.innerText="Please enter a valid YouTube link.";
+ return;
+ }
+
+ result.innerText="Your YouTube link is ready! The AI processing engine is not connected yet. This is the first app interface.";
+}
+</script>
+</body>
+</html>
