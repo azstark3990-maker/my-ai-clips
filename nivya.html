@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020817">
+<title>NIVYA AI - Your Smart Assistant</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#020817;color:#eaf5ff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ padding:20px;text-align:center;
+ border-bottom:1px solid #123c65;
+ background:#061226;
+ position:sticky;top:0;z-index:5;
+}
+.logo{
+ font-size:30px;font-weight:bold;
+ color:#35baff;text-shadow:0 0 15px #008cff;
+ letter-spacing:4px;
+}
+.tagline{color:#8bb9db;font-size:12px;margin-top:5px}
+nav{
+ display:flex;justify-content:center;
+ flex-wrap:wrap;gap:8px;padding:15px;
+}
+nav button,.action{
+ border:1px solid #087ed0;
+ background:#0a1c35;color:#ccecff;
+ padding:11px 15px;border-radius:20px;
+ cursor:pointer;
+}
+button:hover{background:#07558e}
+main{max-width:850px;margin:auto;padding:15px}
+section{display:none}
+section.active{display:block}
+.hero{text-align:center;padding:20px 5px}
+.status{color:#38dbb2;font-size:13px}
+.orb{
+ width:205px;height:205px;margin:30px auto;
+ border-radius:50%;
+ border:3px solid #168dff;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 20px #008cff,inset 0 0 30px #008cff;
+ animation:pulse 3s infinite alternate;
+}
+.orb span{
+ font-size:34px;font-weight:bold;color:#53caff;
+ text-shadow:0 0 20px #008cff;
+}
+@keyframes pulse{
+ to{box-shadow:0 0 55px #008cff,inset 0 0 50px #008cff}
+}
+h1{color:#50c5ff;margin:15px 0}
+h2{color:#40baff;margin-bottom:15px}
+p{color:#a9c9e6;line-height:1.6}
+.card{
+ background:linear-gradient(145deg,#0b1d38,#061020);
+ border:1px solid #164c78;
+ padding:20px;border-radius:15px;
+ margin:15px 0;
+}
+input,textarea{
+ width:100%;padding:14px;
+ margin:10px 0;border-radius:10px;
+ border:1px solid #1479bc;
+ background:#07152a;color:white;
+ font-size:15px;
+}
+textarea{min-height:100px;resize:vertical}
+.action{
+ background:linear-gradient(100deg,#006bca,#5428a9);
+ border:none;color:white;margin:5px;
+}
+#messages{
+ height:260px;overflow-y:auto;
+ background:#030d1c;padding:12px;
+ border-radius:10px;margin:12px 0;
+}
+.message{
+ padding:10px;margin:8px 0;
+ border-radius:10px;background:#102b49;
+ text-align:left;overflow-wrap:anywhere;
+}
+.user{background:#103b61}
+.small{font-size:12px;color:#80a9cb}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.tile{
+ background:#0a1b32;border:1px solid #164c78;
+ border-radius:12px;padding:18px;
+}
+.tile strong{color:#4ac3ff;display:block;margin-bottom:8px}
+footer{
+ text-align:center;padding:25px;color:#668aa9;
+ font-size:12px;
+}
+#reply{color:#51c5ff;margin:12px}
+@media(max-width:500px){
+ .grid{grid-template-columns:1fr}
+ .orb{width:175px;height:175px}
+ nav button{font-size:12px;padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">∞ NIVYA</div>
+ <div class="tagline">YOUR SMART AI ASSISTANT</div>
+</header>
+
+<nav>
+ <button onclick="showPage('home')">Home</button>
+ <button onclick="showPage('chat')">AI Chat</button>
+ <button onclick="showPage('voice')">Voice</button>
+ <button onclick="showPage('creator')">Website Creator</button>
+ <button onclick="showPage('security')">Security</button>
+ <button onclick="showPage('settings')">Settings</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+ <div class="hero">
+  <div class="status">● NIVYA INTERFACE READY</div>
+  <div class="orb"><span>NIVYA</span></div>
+  <h1>Haan, bolo!</h1>
+  <p>Your intelligent digital assistant.</p>
+  <br>
+  <button class="action" onclick="showPage('chat')">Start Chat</button>
+  <button class="action" onclick="showPage('voice')">Talk to NIVYA</button>
+ </div>
+
+ <div class="grid">
+  <div class="tile"><strong>◉ AI CHAT</strong><p>Chat with your assistant.</p></div>
+  <div class="tile"><strong>◉ VOICE</strong><p>Speak and listen.</p></div>
+  <div class="tile"><strong>◉ WEBSITE CREATOR</strong><p>Create a basic website.</p></div>
+  <div class="tile"><strong>◉ SECURITY</strong><p>Learn phone safety.</p></div>
+ </div>
+</section>
+
+<section id="chat">
+ <div class="card">
+  <h2>NIVYA AI CHAT</h2>
+  <p class="small">Demo assistant. Internet AI connection is not enabled yet.</p>
+  <div id="messages">
+   <div class="message">NIVYA: Hello! How can I help you?</div>
+  </div>
+  <input id="chatInput" placeholder="Type your message...">
+  <button class="action" onclick="sendMessage()">Send</button>
+  <button class="action" onclick="clearChat()">Clear Chat</button>
+ </div>
+</section>
+
+<section id="voice">
+ <div class="card">
+  <h2>VOICE ASSISTANT</h2>
+  <div class="orb"><span>🎙</span></div>
+  <p>Press the button and speak.</p>
+  <button class="action" onclick="startVoice()">Start Listening</button>
+  <button class="action" onclick="speakText('Hello! I am NIVYA. How can I help you?')">Speak</button>
+  <p id="voiceResult">Waiting for your voice...</p>
+ </div>
+</section>
+
+<section id="creator">
+ <div class="card">
+  <h2>WEBSITE CREATOR</h2>
+  <p>Enter a name and description to generate a simple website template.</p>
+  <input id="siteName" placeholder="Website name">
+  <textarea id="siteDesc" placeholder="Describe your website"></textarea>
+  <button class="action" onclick="createWebsite()">Generate Website</button>
+  <p id="siteStatus"></p>
+ </div>
+</section>
+
+<section id="security">
+ <div class="card">
+  <h2>PHONE SECURITY</h2>
+  <p>Learn how to protect your phone.</p>
+  <div class="tile">
+   <strong>1. Screen Lock</strong>
+   <p>Use a secure screen lock and never share your PIN.</p>
+  </div>
+  <div class="tile">
+   <strong>2. App Permissions</strong>
+   <p>Review camera, microphone and location permissions.</p>
+  </div>
+  <div class="tile">
+   <strong>3. Safe Downloads</strong>
+   <p>Install apps from trusted sources and avoid unknown APK files.</p>
+  </div>
+  <div class="tile">
+   <strong>4. Account Safety</strong>
+   <p>Use strong passwords and two-step verification.</p>
+  </div>
+ </div>
+</section>
+
+<section id="settings">
+ <div class="card">
+  <h2>NIVYA SETTINGS</h2>
+  <p>Assistant name: NIVYA</p>
+  <p>Interface: Blue Hologram</p>
+  <p>Voice language: Hindi / English</p>
+  <p>Device: Android</p>
+  <p class="small">AI API and phone-control permissions are not connected yet.</p>
+  <button class="action" onclick="showPage('home')">Back Home</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ POWERED BY NIVYA AI<br><br>
+ DREAM BIG • BUILD SMART
+</footer>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('main section').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function sendMessage(){
+ let input=document.getElementById('chatInput');
+ let text=input.value.trim();
+ if(!text)return;
+
+ let box=document.getElementById('messages');
+ let user=document.createElement('div');
+ user.className='message user';
+ user.textContent='You: '+text;
+ box.appendChild(user);
+
+ let bot=document.createElement('div');
+ bot.className='message';
+ bot.textContent='NIVYA: Your message is received. My AI Brain will be connected in the next version.';
+ box.appendChild(bot);
+
+ input.value='';
+ box.scrollTop=box.scrollHeight;
+}
+
+function clearChat(){
+ document.getElementById('messages').innerHTML=
+ '<div class="message">NIVYA: Hello! How can I help you?</div>';
+}
+
+function speakText(text){
+ if(!('speechSynthesis' in window)){
+  alert('Speech is not supported in this browser.');
+  return;
+ }
+ speechSynthesis.cancel();
+ let msg=new SpeechSynthesisUtterance(text);
+ msg.lang='en-IN';
+ msg.rate=0.9;
+ speechSynthesis.speak(msg);
+}
+
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){
+  document.getElementById('voiceResult').textContent=
+  'Voice recognition is not supported. Try Chrome.';
+  return;
+ }
+ let rec=new SR();
+ rec.lang='hi-IN';
+ rec.onresult=function(e){
+  let text=e.results[0][0].transcript;
+  document.getElementById('voiceResult').textContent='You said: '+text;
+  document.getElementById('chatInput').value=text;
+  showPage('chat');
+ };
+ rec.onerror=function(){
+  document.getElementById('voiceResult').textContent='Voice error. Please try again.';
+ };
+ rec.start();
+}
+
+function createWebsite(){
+ let name=document.getElementById('siteName').value.trim();
+ let desc=document.getElementById('siteDesc').value.trim();
+ if(!name){
+  alert('Enter a website name first.');
+  return;
+ }
+ let safeName=name.replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+ let safeDesc=desc.replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+ let html='<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+safeName+'</title><style>body{font-family:Arial;background:#071326;color:white;text-align:center;padding:50px}h1{color:#40baff}</style></head><body><h1>'+safeName+'</h1><p>'+safeDesc+'</p></body></html>';
+
+ let blob=new Blob([html],{type:'text/html'});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement('a');
+ a.href=url;
+ a.download='my-website.html';
+ a.click();
+ URL.revokeObjectURL(url);
+ document.getElementById('siteStatus').textContent=
+ 'Website template generated and download requested!';
+}
+</script>
+
+</body>
+</html>
