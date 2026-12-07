@@ -320,4 +320,43 @@ function createWebsite(){
 </script>
 
 </body>
+ <script>
+const voiceBtn = document.getElementById("voiceBtn");
+
+function speakNivya(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "hi-IN";
+  speech.rate = 0.9;
+  speech.pitch = 1.1;
+  speechSynthesis.speak(speech);
+}
+
+function startNivyaVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    speakNivya("आपके ब्राउज़र में वॉइस सुविधा उपलब्ध नहीं है।");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.onresult = function(event) {
+    const message = event.results[0][0].transcript;
+    speakNivya("हाँ, बोलो। आपने कहा " + message);
+  };
+
+  recognition.onerror = function() {
+    speakNivya("माफ कीजिए, फिर से बोलिए।");
+  };
+
+  recognition.start();
+}
+
+if (voiceBtn) {
+  voiceBtn.addEventListener("click", startNivyaVoice);
+}
+ </script>
 </html>
